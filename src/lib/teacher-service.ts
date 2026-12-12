@@ -422,8 +422,12 @@ export function parseBooleanInput(raw: unknown): boolean {
 export function sanitizePdfOriginalName(
   filename: string | null | undefined,
 ): string {
-  const base = path.basename(filename ?? "").replace(/[\r\n\0<>:"|?*]/g, "").trim();
-  if (!base) {
+  const normalizedSeparators = (filename ?? "").replace(/\\/g, "/");
+  const base = path.posix
+    .basename(normalizedSeparators)
+    .replace(/[\r\n\0<>:"|?*]/g, "")
+    .trim();
+  if (!base || base === "." || base === "..") {
     return "modul-pembelajaran.pdf";
   }
   return base.slice(0, 180);

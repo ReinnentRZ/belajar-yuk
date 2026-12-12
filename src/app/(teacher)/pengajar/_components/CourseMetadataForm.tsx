@@ -354,7 +354,7 @@ export function CourseMetadataForm({
                 type="number"
                 min={0}
                 max={100000000}
-                step={1000}
+                step={1}
                 value={priceInput}
                 onChange={(e) => setPriceInput(e.target.value)}
                 placeholder="0 untuk gratis, atau nominal contoh: 149000"

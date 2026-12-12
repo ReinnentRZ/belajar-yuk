@@ -1,5 +1,8 @@
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import { NextResponse } from "next/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   DELETE as deleteChapterRoute,
   PATCH as patchChapterRoute,
@@ -18,6 +21,7 @@ import {
 } from "@/app/api/teacher/lessons/[lessonId]/route";
 import * as authModule from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { resolveSafeUploadPath } from "@/lib/storage";
 import {
   assertCourseManagerAccess,
   computeReorderedItems,
@@ -27,8 +31,11 @@ import {
   TeacherCourseSchema,
 } from "@/lib/teacher-service";
 
+const ORIGINAL_ENV = { ...process.env };
+
 afterEach(() => {
   vi.restoreAllMocks();
+  process.env = { ...ORIGINAL_ENV };
 });
 
 describe("teacher authorization and lesson validation", () => {
@@ -583,5 +590,224 @@ describe("course schema & sibling reordering helpers", () => {
       { id: "b", order: 2 },
       { id: "c", order: 3 },
     ]);
+  });
+});
+
+describe("teacher route multipart upload security & sanitization", () => {
+  let tempRoot: string;
+
+  beforeEach(async () => {
+    tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "belajaryuk-teacher-"));
+    process.env.UPLOAD_ROOT = tempRoot;
+  });
+
+  afterEach(async () => {
+    await fs.rm(tempRoot, { recursive: true, force: true });
+  });
+
+  function mockOwningTeacher() {
+    vi.spyOn(authModule, "requireApiUser").mockResolvedValue({
+      user: {
+        id: "t1",
+        name: "Kak Raka",
+        email: "raka@mail.com",
+        role: "TEACHER",
+        avatarPath: null,
+      },
+    });
+  }
+
+  it("rejects disguised and oversized thumbnails with 400 on POST /api/teacher/courses", async () => {
+    mockOwningTeacher();
+    vi.spyOn(prisma.category, "findUnique").mockResolvedValue({
+      id: "cat-sd",
+      name: "SD",
+      slug: "sd",
+      order: 1,
+    });
+    const createCourseSpy = vi.spyOn(prisma.course, "create");
+
+    // 1. Disguised HTML payload labeled as image/png
+    const disguisedForm = new FormData();
+    disguisedForm.append("title", "Kelas Matematika SD");
+    disguisedForm.append("summary", "Ringkasan materi matematika SD lengkap.");
+    disguisedForm.append("description", "Deskripsi lengkap matematika SD.");
+    disguisedForm.append("categoryId", "cat-sd");
+    disguisedForm.append("price", "49900");
+    disguisedForm.append("status", "DRAFT");
+    disguisedForm.append(
+      "thumbnail",
+      new File(
+        [Buffer.from("<html><script>alert(1)</script></html>")],
+        "cover.png",
+        { type: "image/png" },
+      ),
+    );
+
+    const disguisedRes = await postCoursesRoute(
+      new Request("http://localhost/api/teacher/courses", {
+        method: "POST",
+        body: disguisedForm,
+      }),
+    );
+    expect(disguisedRes.status).toBe(400);
+
+    // 2. Oversized > 3 MB thumbnail with PNG magic bytes
+    const oversizedPng = Buffer.alloc(3 * 1024 * 1024 + 1, 0);
+    oversizedPng[0] = 0x89;
+    oversizedPng[1] = 0x50;
+    oversizedPng[2] = 0x4e;
+    oversizedPng[3] = 0x47;
+
+    const oversizedForm = new FormData();
+    oversizedForm.append("title", "Kelas Matematika SD");
+    oversizedForm.append("summary", "Ringkasan materi matematika SD lengkap.");
+    oversizedForm.append("description", "Deskripsi lengkap matematika SD.");
+    oversizedForm.append("categoryId", "cat-sd");
+    oversizedForm.append("price", "49900");
+    oversizedForm.append("status", "DRAFT");
+    oversizedForm.append(
+      "thumbnail",
+      new File([oversizedPng], "huge.png", { type: "image/png" }),
+    );
+
+    const oversizedRes = await postCoursesRoute(
+      new Request("http://localhost/api/teacher/courses", {
+        method: "POST",
+        body: oversizedForm,
+      }),
+    );
+    expect(oversizedRes.status).toBe(400);
+    expect(createCourseSpy).not.toHaveBeenCalled();
+  });
+
+  it("rejects disguised and oversized PDFs with 400 on POST /api/teacher/chapters/[chapterId]/lessons", async () => {
+    mockOwningTeacher();
+    vi.spyOn(prisma.chapter, "findUnique").mockResolvedValue({
+      id: "ch1",
+      courseId: "c1",
+      course: { id: "c1", teacherId: "t1" },
+    } as never);
+    const txSpy = vi.spyOn(prisma, "$transaction");
+
+    // 1. Disguised PNG bytes labeled as application/pdf
+    const pngBytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    const disguisedPdfForm = new FormData();
+    disguisedPdfForm.append("title", "Modul Palsu");
+    disguisedPdfForm.append("type", "MATERIAL");
+    disguisedPdfForm.append("isPreview", "false");
+    disguisedPdfForm.append(
+      "pdf",
+      new File([pngBytes], "modul.pdf", { type: "application/pdf" }),
+    );
+
+    const disguisedRes = await postChapterLessonsRoute(
+      new Request("http://localhost/api/teacher/chapters/ch1/lessons", {
+        method: "POST",
+        body: disguisedPdfForm,
+      }),
+      { params: Promise.resolve({ chapterId: "ch1" }) },
+    );
+    expect(disguisedRes.status).toBe(400);
+
+    // 2. Oversized > 15 MB PDF starting with %PDF-
+    const oversizedPdf = Buffer.alloc(15 * 1024 * 1024 + 1, 0x20);
+    Buffer.from("%PDF-1.7\n").copy(oversizedPdf);
+    const oversizedPdfForm = new FormData();
+    oversizedPdfForm.append("title", "Modul Terlalu Besar");
+    oversizedPdfForm.append("type", "MATERIAL");
+    oversizedPdfForm.append("isPreview", "false");
+    oversizedPdfForm.append(
+      "pdf",
+      new File([oversizedPdf], "oversized.pdf", { type: "application/pdf" }),
+    );
+
+    const oversizedRes = await postChapterLessonsRoute(
+      new Request("http://localhost/api/teacher/chapters/ch1/lessons", {
+        method: "POST",
+        body: oversizedPdfForm,
+      }),
+      { params: Promise.resolve({ chapterId: "ch1" }) },
+    );
+    expect(oversizedRes.status).toBe(400);
+    expect(txSpy).not.toHaveBeenCalled();
+  });
+
+  it("stores valid PDF under UUID filename and sanitizes path-traversal pdfOriginalName", async () => {
+    mockOwningTeacher();
+    vi.spyOn(prisma.chapter, "findUnique").mockResolvedValue({
+      id: "ch1",
+      courseId: "c1",
+      course: { id: "c1", teacherId: "t1" },
+    } as never);
+
+    vi.spyOn(prisma, "$transaction").mockImplementation((async (
+      fn: (tx: unknown) => Promise<unknown>,
+    ) => {
+      const fakeTx = {
+        lesson: {
+          aggregate: vi.fn(async () => ({ _max: { order: 0 } })),
+          create: vi.fn(
+            async ({
+              data,
+            }: {
+              data: {
+                chapterId: string;
+                title: string;
+                type: "MATERIAL" | "QUIZ";
+                order: number;
+                isPreview: boolean;
+                youtubeUrl: string | null;
+                contentText: string | null;
+                pdfPath: string | null;
+                pdfOriginalName: string | null;
+              };
+            }) => ({
+              id: "lesson-uuid-1",
+              ...data,
+              questions: [],
+            }),
+          ),
+        },
+      };
+      return fn(fakeTx);
+    }) as never);
+
+    const validPdf = Buffer.from("%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\n");
+    const form = new FormData();
+    form.append("title", "Modul Aljabar Aman");
+    form.append("type", "MATERIAL");
+    form.append("isPreview", "true");
+    form.append(
+      "pdf",
+      new File([validPdf], "../../evil.pdf", { type: "application/pdf" }),
+    );
+
+    const res = await postChapterLessonsRoute(
+      new Request("http://localhost/api/teacher/chapters/ch1/lessons", {
+        method: "POST",
+        body: form,
+      }),
+      { params: Promise.resolve({ chapterId: "ch1" }) },
+    );
+
+    expect(res.status).toBe(201);
+    const body = (await res.json()) as {
+      lesson: {
+        pdfPath: string | null;
+        pdfOriginalName: string | null;
+      };
+    };
+
+    expect(body.lesson.pdfPath).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.pdf$/,
+    );
+    expect(body.lesson.pdfOriginalName).toBe("evil.pdf");
+
+    const diskPath = resolveSafeUploadPath("pdfs", body.lesson.pdfPath!);
+    expect(diskPath).not.toBeNull();
+    expect(diskPath!.startsWith(path.resolve(tempRoot, "pdfs"))).toBe(true);
+    const savedBytes = await fs.readFile(diskPath!);
+    expect(savedBytes.equals(validPdf)).toBe(true);
   });
 });
