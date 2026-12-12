@@ -418,39 +418,41 @@ export function YoutubePreviewPlayer({
         <div
           role="dialog"
           aria-label="Preview 15 detik selesai"
-          className="absolute inset-0 z-30 flex flex-col items-center justify-center overflow-y-auto bg-slate-950/92 px-4 py-5 text-center text-white backdrop-blur-sm sm:px-8"
+          className="absolute inset-0 z-30 flex flex-col overflow-y-auto bg-slate-950/95 px-4 py-3 text-center text-white backdrop-blur-sm sm:px-8 sm:py-5"
         >
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-400/20 text-accent-300 ring-1 ring-accent-400/40">
-            <Lock className="h-5 w-5" aria-hidden="true" />
+          <div className="mx-auto my-auto flex w-full max-w-md flex-col items-center">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-400/20 text-accent-300 ring-1 ring-accent-400/40 sm:h-11 sm:w-11 sm:rounded-2xl">
+              <Lock className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            </div>
+
+            <h2 className="mt-2 text-sm font-extrabold text-white sm:mt-3 sm:text-lg">
+              Preview 15 detik selesai
+            </h2>
+            <p className="mt-1 text-xs leading-snug text-slate-300 sm:text-sm sm:leading-relaxed">
+              Buka akses kelas via WhatsApp untuk menonton video penuh, membaca
+              ringkasan materi, mengunduh modul PDF, dan mengerjakan kuis.
+            </p>
+
+            <div className="mt-3 w-full max-w-xs sm:mt-4 sm:max-w-sm">
+              <EnrollActionButton
+                courseId={courseId}
+                courseSlug={courseSlug}
+                price={coursePrice}
+                isLoggedIn={isLoggedIn}
+                enrollmentStatus={enrollmentStatus}
+                hasStaffAccess={hasStaffAccess}
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleReplayPreview}
+              className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:mt-3"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Putar Ulang Preview 15d</span>
+            </button>
           </div>
-
-          <h2 className="mt-3 text-base font-extrabold text-white sm:text-lg">
-            Preview 15 detik selesai
-          </h2>
-          <p className="mt-1 max-w-md text-xs leading-relaxed text-slate-300 sm:text-sm">
-            Buka akses kelas via WhatsApp untuk menonton video penuh, membaca
-            ringkasan materi, mengunduh modul PDF, dan mengerjakan kuis.
-          </p>
-
-          <div className="mt-4 w-full max-w-xs sm:max-w-sm">
-            <EnrollActionButton
-              courseId={courseId}
-              courseSlug={courseSlug}
-              price={coursePrice}
-              isLoggedIn={isLoggedIn}
-              enrollmentStatus={enrollmentStatus}
-              hasStaffAccess={hasStaffAccess}
-            />
-          </div>
-
-          <button
-            type="button"
-            onClick={handleReplayPreview}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Putar Ulang Preview 15d</span>
-          </button>
         </div>
       )}
     </div>
