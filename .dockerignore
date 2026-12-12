@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+uploads
+coverage
+.git
+.superpowers
+*.tsbuildinfo
+.DS_Store
