@@ -75,12 +75,22 @@ function getAuthSecretBytes(): Uint8Array {
   const isMissingOrPlaceholder = !raw || raw === PLACEHOLDER_AUTH_SECRET;
 
   if (isMissingOrPlaceholder) {
-    if (process.env.NODE_ENV === "production" && !hasWarnedProductionSecret) {
-      hasWarnedProductionSecret = true;
-      console.warn(
-        "[auth] PERINGATAN: AUTH_SECRET belum diisi atau masih menggunakan nilai contoh. Segera atur secret acak minimal 32 karakter pada environment produksi.",
+    if (process.env.NODE_ENV === "production") {
+      if (process.env.NEXT_PHASE === "phase-production-build") {
+        if (!hasWarnedProductionSecret) {
+          hasWarnedProductionSecret = true;
+          console.warn(
+            "[auth] PERINGATAN: AUTH_SECRET belum diisi saat build; pastikan AUTH_SECRET acak minimal 32 karakter diatur pada runtime produksi.",
+          );
+        }
+        return new TextEncoder().encode(FALLBACK_AUTH_SECRET);
+      }
+
+      throw new Error(
+        "AUTH_SECRET wajib diisi dengan string acak minimal 32 karakter saat NODE_ENV=production (tidak boleh kosong atau memakai nilai placeholder).",
       );
     }
+
     return new TextEncoder().encode(FALLBACK_AUTH_SECRET);
   }
 
@@ -158,8 +168,10 @@ export async function verifySessionToken(
     return null;
   }
 
+  const secret = getAuthSecretBytes();
+
   try {
-    const { payload } = await jwtVerify(token, getAuthSecretBytes(), {
+    const { payload } = await jwtVerify(token, secret, {
       algorithms: ["HS256"],
     });
 

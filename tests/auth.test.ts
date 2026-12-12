@@ -62,16 +62,60 @@ describe("auth core", () => {
     expect(await verifySessionToken("")).toBeNull();
   });
 
-  it("warns cleanly in production when AUTH_SECRET is missing or placeholder without throwing", async () => {
-    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.stubEnv("NODE_ENV", "production");
+  it("uses fallback secret in dev/test and throws in production when AUTH_SECRET is missing or placeholder", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    delete process.env.AUTH_SECRET;
+    const devToken = await signSessionToken({ userId: "u-dev", role: "STUDENT" });
+    expect(await verifySessionToken(devToken)).toEqual({
+      userId: "u-dev",
+      role: "STUDENT",
+    });
+
     vi.stubEnv("AUTH_SECRET", "ganti-dengan-secret-acak-minimal-32-karakter");
+    const devPlaceholderToken = await signSessionToken({
+      userId: "u-dev-2",
+      role: "TEACHER",
+    });
+    expect(await verifySessionToken(devPlaceholderToken)).toEqual({
+      userId: "u-dev-2",
+      role: "TEACHER",
+    });
 
-    const token = await signSessionToken({ userId: "u-prod", role: "ADMIN" });
-    const decoded = await verifySessionToken(token);
+    vi.stubEnv("NODE_ENV", "production");
+    delete process.env.NEXT_PHASE;
+    delete process.env.AUTH_SECRET;
+    await expect(
+      signSessionToken({ userId: "u-prod", role: "ADMIN" }),
+    ).rejects.toThrow(/AUTH_SECRET/);
+    await expect(verifySessionToken(devToken)).rejects.toThrow(/AUTH_SECRET/);
 
-    expect(decoded).toEqual({ userId: "u-prod", role: "ADMIN" });
+    vi.stubEnv("AUTH_SECRET", "   ");
+    await expect(
+      signSessionToken({ userId: "u-prod", role: "ADMIN" }),
+    ).rejects.toThrow(/AUTH_SECRET/);
+
+    vi.stubEnv("AUTH_SECRET", "ganti-dengan-secret-acak-minimal-32-karakter");
+    await expect(
+      signSessionToken({ userId: "u-prod", role: "ADMIN" }),
+    ).rejects.toThrow(/AUTH_SECRET/);
+    await expect(verifySessionToken(devToken)).rejects.toThrow(/AUTH_SECRET/);
+
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    const buildToken = await signSessionToken({ userId: "u-build", role: "ADMIN" });
+    expect(await verifySessionToken(buildToken)).toEqual({
+      userId: "u-build",
+      role: "ADMIN",
+    });
     expect(warnSpy).toHaveBeenCalled();
+
+    delete process.env.NEXT_PHASE;
+    vi.stubEnv("AUTH_SECRET", "real-production-secret-at-least-32-chars-long");
+    const prodToken = await signSessionToken({ userId: "u-prod", role: "ADMIN" });
+    expect(await verifySessionToken(prodToken)).toEqual({
+      userId: "u-prod",
+      role: "ADMIN",
+    });
   });
 
   it("rejects valid token when DB user is deactivated (isActive = false) or missing", async () => {
