@@ -10,7 +10,7 @@ Website E-Learning ini dirancang untuk berjalan penuh di server homelab mengguna
    ```
 2. Edit `.env` dan sesuaikan minimal variabel berikut:
    - `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` (dan pastikan kredensial pada `DATABASE_URL` sesuai, dengan host `@db:5432` di dalam Docker Compose)
-   - `AUTH_SECRET`: isi dengan string acak minimal 32 karakter (`openssl rand -base64 32`)
+   - `AUTH_SECRET`: **WAJIB** diganti dengan string acak 32+ karakter (misalnya `openssl rand -hex 32`) **sebelum** menjalankan `docker compose up -d --build`. Runtime produksi (`NODE_ENV=production`) menolak nilai placeholder `ganti-dengan-secret-acak-minimal-32-karakter` atau nilai kosong dan akan gagal start jika belum diganti.
    - `APP_URL`: gunakan `http://<IP-HOMELAB>:3000` untuk akses LAN, atau `https://domain-anda.com` saat Cloudflare Tunnel aktif
    - `SEED_ADMIN_EMAIL` & `SEED_ADMIN_PASSWORD`: akun Admin awal yang dibuat otomatis saat container pertama kali berjalan
 
@@ -19,7 +19,7 @@ Website E-Learning ini dirancang untuk berjalan penuh di server homelab mengguna
 | Variabel | Wajib | Keterangan |
 |---|---|---|
 | `DATABASE_URL` | Ya | URL koneksi PostgreSQL (di `docker-compose.yml` otomatis diarahkan ke service `db`) |
-| `AUTH_SECRET` | Ya | Secret penandatanganan session JWT (`HttpOnly` cookie) |
+| `AUTH_SECRET` | Ya | Secret penandatanganan session JWT (`HttpOnly` cookie); wajib diganti dengan secret acak 32+ karakter (`openssl rand -hex 32`) sebelum `docker compose up -d --build` karena runtime produksi menolak placeholder |
 | `APP_URL` | Ya | URL publik aplikasi untuk tautan reset password & callback Google OAuth |
 | `UPLOAD_ROOT` | Ya | Direktori penyimpanan upload lokal (di Docker Compose: `/app/uploads`) |
 | `SEED_ADMIN_EMAIL` | Opsional | Email Admin awal saat seed (bawaan: `admin@belajaryuk.local`) |
