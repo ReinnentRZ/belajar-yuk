@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  TEACHER
+  ADMIN
+}
+
+enum CourseStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum LessonType {
+  MATERIAL
+  QUIZ
+}
+
+enum EnrollmentStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+  REVOKED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String?
+  role         Role     @default(STUDENT)
+  avatarPath   String?
+  teacherTitle String?
+  teacherBio   String?  @db.Text
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  accounts            Account[]
+  passwordResetTokens PasswordResetToken[]
+  taughtCourses       Course[]             @relation("TeacherCourses")
+  enrollments         Enrollment[]         @relation("StudentEnrollments")
+  approvedEnrollments Enrollment[]         @relation("ApprovedEnrollments")
+  lessonProgresses    LessonProgress[]
+  quizAttempts        QuizAttempt[]
+}
+
+model Account {
+  id                String @id @default(cuid())
+  provider          String
+  providerAccountId String
+  userId            String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id    String @id @default(cuid())
+  name  String
+  slug  String @unique
+  order Int    @default(0)
+
+  courses Course[]
+}
+
+model Course {
+  id            String       @id @default(cuid())
+  title         String
+  slug          String       @unique
+  summary       String
+  description   String       @db.Text
+  thumbnailPath String?
+  price         Int          @default(0)
+  status        CourseStatus @default(DRAFT)
+  categoryId    String
+  teacherId     String
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  category    Category     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  teacher     User         @relation("TeacherCourses", fields: [teacherId], references: [id], onDelete: Restrict)
+  chapters    Chapter[]
+  enrollments Enrollment[]
+}
+
+model Chapter {
+  id       String @id @default(cuid())
+  courseId String
+  title    String
+  order    Int    @default(0)
+
+  course  Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons Lesson[]
+}
+
+model Lesson {
+  id              String     @id @default(cuid())
+  chapterId       String
+  title           String
+  type            LessonType @default(MATERIAL)
+  order           Int        @default(0)
+  isPreview       Boolean    @default(false)
+  youtubeUrl      String?
+  contentText     String?    @db.Text
+  pdfPath         String?
+  pdfOriginalName String?
+
+  chapter    Chapter          @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  questions  QuizQuestion[]
+  attempts   QuizAttempt[]
+  progresses LessonProgress[]
+}
+
+model QuizQuestion {
+  id           String @id @default(cuid())
+  lessonId     String
+  order        Int    @default(0)
+  questionText String @db.Text
+  optionsJson  Json
+  correctIndex Int
+  explanation  String @db.Text
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+}
+
+model QuizAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  answersJson Json
+  score       Int
+  createdAt   DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+}
+
+model Enrollment {
+  id           String           @id @default(cuid())
+  userId       String
+  courseId     String
+  status       EnrollmentStatus @default(PENDING)
+  approvedById String?
+  approvedAt   DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  user       User   @relation("StudentEnrollments", fields: [userId], references: [id], onDelete: Cascade)
+  course     Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  approvedBy User?  @relation("ApprovedEnrollments", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  @@unique([userId, courseId])
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+}
+
+model SiteSetting {
+  id             String   @id @default("default")
+  brandName      String   @default("BelajarYuk")
+  brandTagline   String   @default("Belajar dari SD hingga Kuliah Lebih Terarah")
+  whatsappNumber String   @default("6281234567890")
+  updatedAt      DateTime @updatedAt
+}
