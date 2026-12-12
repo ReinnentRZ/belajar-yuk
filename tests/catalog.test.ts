@@ -110,13 +110,24 @@ describe("catalog helpers", () => {
     });
   });
 
-  it("resolves syllabus lesson badges according to enrollment, role access, preview, and video rules", () => {
+  it("resolves syllabus lesson badges according to enrollment, role access, pricing, preview, and video rules", () => {
     expect(
       getSyllabusLessonBadge({
         type: "QUIZ",
         isPreview: false,
         hasVideo: false,
         hasFullAccess: true,
+        isPaid: true,
+      }),
+    ).toEqual({ label: "Terbuka", variant: "unlocked", clickable: true });
+
+    expect(
+      getSyllabusLessonBadge({
+        type: "MATERIAL",
+        isPreview: false,
+        hasVideo: true,
+        hasFullAccess: true,
+        isPaid: false,
       }),
     ).toEqual({ label: "Terbuka", variant: "unlocked", clickable: true });
 
@@ -126,6 +137,7 @@ describe("catalog helpers", () => {
         isPreview: true,
         hasVideo: true,
         hasFullAccess: false,
+        isPaid: false,
       }),
     ).toEqual({ label: "Preview Gratis", variant: "preview", clickable: true });
 
@@ -135,6 +147,7 @@ describe("catalog helpers", () => {
         isPreview: false,
         hasVideo: true,
         hasFullAccess: false,
+        isPaid: true,
       }),
     ).toEqual({ label: "Cuplikan 15d", variant: "teaser", clickable: true });
 
@@ -142,8 +155,19 @@ describe("catalog helpers", () => {
       getSyllabusLessonBadge({
         type: "MATERIAL",
         isPreview: false,
+        hasVideo: true,
+        hasFullAccess: false,
+        isPaid: false,
+      }),
+    ).toEqual({ label: "Terkunci", variant: "locked", clickable: false });
+
+    expect(
+      getSyllabusLessonBadge({
+        type: "MATERIAL",
+        isPreview: false,
         hasVideo: false,
         hasFullAccess: false,
+        isPaid: true,
       }),
     ).toEqual({ label: "Terkunci", variant: "locked", clickable: false });
 
@@ -153,6 +177,7 @@ describe("catalog helpers", () => {
         isPreview: true,
         hasVideo: true,
         hasFullAccess: false,
+        isPaid: true,
       }),
     ).toEqual({ label: "Terkunci", variant: "locked", clickable: false });
   });

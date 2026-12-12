@@ -352,15 +352,33 @@ export default async function CourseDetailPage({
                       Silabus &amp; Daftar Materi
                     </h2>
                     <p className="text-xs text-slate-600 sm:text-sm">
-                      Klik materi berlabel{" "}
-                      <span className="font-semibold text-accent-700">
-                        Preview Gratis
-                      </span>{" "}
-                      atau{" "}
-                      <span className="font-semibold text-brand-700">
-                        Cuplikan 15d
-                      </span>{" "}
-                      untuk langsung mencobanya di ruang belajar.
+                      {hasFullAccess ? (
+                        "Seluruh materi dan kuis di kelas ini sudah terbuka untuk Anda."
+                      ) : isFree ? (
+                        <>
+                          Klik materi berlabel{" "}
+                          <span className="font-semibold text-accent-700">
+                            Preview Gratis
+                          </span>{" "}
+                          untuk langsung mencoba, atau klik{" "}
+                          <span className="font-semibold text-success-700">
+                            Daftar Gratis
+                          </span>{" "}
+                          untuk membuka seluruh materi.
+                        </>
+                      ) : (
+                        <>
+                          Klik materi berlabel{" "}
+                          <span className="font-semibold text-accent-700">
+                            Preview Gratis
+                          </span>{" "}
+                          atau{" "}
+                          <span className="font-semibold text-brand-700">
+                            Cuplikan 15d
+                          </span>{" "}
+                          untuk langsung mencobanya di ruang belajar.
+                        </>
+                      )}
                     </p>
                   </div>
                   <span className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-slate-700 ring-1 ring-slate-200">
@@ -397,6 +415,7 @@ export default async function CourseDetailPage({
                                 isPreview: lesson.isPreview,
                                 hasVideo: lesson.hasVideo,
                                 hasFullAccess,
+                                isPaid: course.price > 0,
                               });
 
                               const content = (

@@ -288,12 +288,14 @@ export function buildCatalogWhere(
 
 /**
  * Determines the syllabus badge and clickability for a single lesson row.
+ * 15-second video teasers (`Cuplikan 15d`) apply only to paid courses (`isPaid: true`).
  */
 export function getSyllabusLessonBadge(params: {
   type: LessonType;
   isPreview: boolean;
   hasVideo: boolean;
   hasFullAccess: boolean;
+  isPaid: boolean;
 }): SyllabusLessonBadge {
   if (params.hasFullAccess) {
     return { label: "Terbuka", variant: "unlocked", clickable: true };
@@ -303,7 +305,7 @@ export function getSyllabusLessonBadge(params: {
     return { label: "Preview Gratis", variant: "preview", clickable: true };
   }
 
-  if (params.type === "MATERIAL" && params.hasVideo) {
+  if (params.isPaid && params.type === "MATERIAL" && params.hasVideo) {
     return { label: "Cuplikan 15d", variant: "teaser", clickable: true };
   }
 
