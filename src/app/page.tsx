@@ -7,7 +7,6 @@ import {
   GraduationCap,
   PlayCircle,
   Search,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { AvatarBadge } from "@/components/AvatarBadge";
@@ -35,8 +34,10 @@ export default async function HomePage() {
       getPublicTeachers({ limit: 4 }),
     ]);
 
+  const spotlightCourse = featuredCourses[0] ?? null;
+
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <Navbar
         brandName={siteSettings.brandName}
         user={currentUser}
@@ -44,26 +45,22 @@ export default async function HomePage() {
       />
 
       <main className="flex-1">
-        {/* Hero Banner — Gaya Visual A (Ruangguru Modern) */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-cyan-500 text-white">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-accent-400/20 blur-2xl" />
-
-          <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+        {/* Asymmetric Split Hero on Calm Paper Surface */}
+        <section className="border-b border-slate-900/10 bg-slate-50">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold tracking-wide text-accent-200 ring-1 ring-white/25 backdrop-blur-sm">
-                  <Sparkles className="h-3.5 w-3.5 text-accent-300" aria-hidden="true" />
-                  <span>{siteSettings.brandTagline}</span>
-                </span>
+                <p className="text-sm font-medium text-progress-700">
+                  SD · SMP · SMA · Kuliah
+                </p>
 
-                <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-                  Belajar Jadi Seru &amp; Terarah dari SD hingga Kuliah
+                <h1 className="mt-3 text-3xl font-semibold leading-[1.12] tracking-[-0.02em] text-slate-900 sm:text-4xl lg:text-5xl">
+                  Belajar terarah dengan video, modul PDF, dan kuis pembahasan
                 </h1>
 
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-50 sm:text-lg">
-                  Tonton materi video terstruktur, unduh modul PDF ringkas, dan
-                  uji pemahaman dengan kuis interaktif ber-pembahasan langsung
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                  {siteSettings.brandTagline}. Coba materi pembuka gratis
+                  sebelum mendaftar, pantau progres tiap bab, dan belajar nyaman
                   dari HP maupun laptop.
                 </p>
 
@@ -71,134 +68,161 @@ export default async function HomePage() {
                   action="/kelas"
                   method="GET"
                   role="search"
-                  className="mt-7 flex flex-col gap-2.5 rounded-2xl bg-white p-2 shadow-xl sm:flex-row sm:items-center"
+                  className="mt-7 flex flex-col gap-2 sm:max-w-lg sm:flex-row sm:items-center"
                 >
-                  <div className="flex flex-1 items-center gap-2.5 px-3">
+                  <div className="flex flex-1 items-center gap-2.5 rounded-xl border border-slate-900/15 bg-white px-3.5 py-1 transition-colors focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-500/20">
                     <Search
-                      className="h-5 w-5 shrink-0 text-slate-400"
+                      className="h-4 w-4 shrink-0 text-slate-400"
+                      strokeWidth={1.75}
                       aria-hidden="true"
                     />
                     <input
                       type="search"
                       name="q"
                       aria-label="Cari kelas, topik, atau pengajar"
-                      placeholder="Cari kelas, topik materi, atau nama pengajar..."
+                      placeholder="Cari kelas atau topik belajar"
                       className="w-full bg-transparent py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-accent-400"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-cta-600 px-5 text-sm font-medium text-white transition-colors hover:bg-cta-700"
                   >
-                    <span>Cari Kelas</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <span>Cari kelas</span>
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   </button>
                 </form>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
                   <Link
                     href="/kelas"
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-brand-700 shadow-sm transition hover:bg-brand-50"
+                    className="inline-flex items-center gap-1.5 font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-800"
                   >
-                    <BookOpen className="h-4 w-4" aria-hidden="true" />
-                    <span>Jelajahi Semua Kelas</span>
+                    <BookOpen className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Jelajahi semua kelas</span>
                   </Link>
                   <Link
                     href="/kelas?harga=preview"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                    className="inline-flex items-center gap-1.5 font-medium text-slate-600 transition-colors hover:text-slate-900"
                   >
-                    <PlayCircle className="h-4 w-4 text-accent-300" aria-hidden="true" />
-                    <span>Coba Preview Gratis</span>
+                    <PlayCircle className="h-4 w-4 text-progress-600" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Coba preview gratis</span>
                   </Link>
                 </div>
               </div>
 
+              {/* Signature Moment: Live Classroom Preview Card */}
               <div className="lg:col-span-5">
-                <div className="rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur-md sm:p-6">
-                  <p className="text-xs font-bold uppercase tracking-wider text-accent-200">
-                    Kenapa Belajar di {siteSettings.brandName}?
-                  </p>
-                  <ul className="mt-4 space-y-3.5 text-sm text-white">
-                    <li className="flex items-start gap-3 rounded-2xl bg-white/10 p-3">
-                      <PlayCircle
-                        className="mt-0.5 h-5 w-5 shrink-0 text-accent-300"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className="font-bold">
-                          Preview Gratis &amp; Cuplikan Video 15 Detik
-                        </p>
-                        <p className="mt-0.5 text-xs text-brand-100">
-                          Coba materi pembuka dan tonton cuplikan video sebelum
-                          membuka akses penuh.
-                        </p>
-                      </div>
-                    </li>
-                    <li className="flex items-start gap-3 rounded-2xl bg-white/10 p-3">
-                      <FileText
-                        className="mt-0.5 h-5 w-5 shrink-0 text-accent-300"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className="font-bold">Modul PDF &amp; Ringkasan Teks</p>
-                        <p className="mt-0.5 text-xs text-brand-100">
-                          Bacaan terstruktur dan modul PDF yang mudah diunduh
-                          untuk belajar ulang.
-                        </p>
-                      </div>
-                    </li>
-                    <li className="flex items-start gap-3 rounded-2xl bg-white/10 p-3">
-                      <CheckCircle2
-                        className="mt-0.5 h-5 w-5 shrink-0 text-accent-300"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className="font-bold">Kuis Interaktif &amp; Progress Bar</p>
-                        <p className="mt-0.5 text-xs text-brand-100">
-                          Latihan soal pilihan ganda lengkap dengan pembahasan
-                          dan pelacak progres belajar.
-                        </p>
-                      </div>
-                    </li>
-                  </ul>
+                <div className="rounded-2xl border border-slate-900/10 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="truncate font-medium text-slate-900">
+                      {spotlightCourse
+                        ? spotlightCourse.title
+                        : "Ruang belajar terstruktur"}
+                    </span>
+                    <span className="shrink-0 font-medium tabular-nums text-progress-700">
+                      65% selesai
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div
+                      className="h-full rounded-full bg-progress-600"
+                      style={{ width: "65%" }}
+                    />
+                  </div>
+
+                  <Link
+                    href={
+                      spotlightCourse ? `/kelas/${spotlightCourse.slug}` : "/kelas"
+                    }
+                    className="group mt-4 flex items-center justify-between gap-4 rounded-xl bg-slate-900 p-4 text-white transition-colors hover:bg-slate-800"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs text-slate-400">
+                        {spotlightCourse
+                          ? `Jenjang ${spotlightCourse.category.name} · Video materi`
+                          : "Bab 1 · Video materi"}
+                      </p>
+                      <p className="mt-1 truncate text-sm font-medium text-white">
+                        {spotlightCourse
+                          ? `Bersama ${spotlightCourse.teacher.name}`
+                          : "Preview gratis & cuplikan 15 detik"}
+                      </p>
+                    </div>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cta-600 text-white transition-colors group-hover:bg-cta-500">
+                      <PlayCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                  </Link>
+
+                  <div className="mt-3 space-y-2 text-xs">
+                    <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2.5">
+                      <span className="inline-flex items-center gap-2 text-slate-700">
+                        <CheckCircle2
+                          className="h-4 w-4 text-progress-600"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <span>Materi pembuka &amp; modul PDF</span>
+                      </span>
+                      <span className="font-medium text-progress-700">
+                        Preview gratis
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg border border-brand-200 bg-brand-50/70 px-3 py-2.5">
+                      <span className="inline-flex items-center gap-2 font-medium text-brand-800">
+                        <FileText
+                          className="h-4 w-4 text-brand-600"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <span>Kuis pilihan ganda &amp; pembahasan</span>
+                      </span>
+                      <span className="tabular-nums text-brand-700">
+                        Skor otomatis
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Category Chips */}
+        {/* Category Filter Bar */}
         <section
           aria-label="Filter jenjang kelas"
-          className="border-b border-slate-200 bg-white"
+          className="border-b border-slate-900/10 bg-white"
         >
-          <div className="mx-auto flex max-w-6xl items-center gap-2.5 overflow-x-auto px-4 py-4 sm:px-6">
+          <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-3.5 sm:px-6">
             <Link
               href="/kelas"
-              className="shrink-0 rounded-full bg-brand-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-brand-700"
+              className="shrink-0 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-slate-800"
             >
-              Semua Kelas
+              Semua kelas
             </Link>
 
             {categories.map((cat) => (
               <Link
                 key={cat.id}
                 href={buildCatalogHref({ categorySlug: cat.slug })}
-                className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                className="shrink-0 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
               >
-                {cat.name}
-                {cat.publishedCourseCount > 0
-                  ? ` (${cat.publishedCourseCount})`
-                  : ""}
+                <span>{cat.name}</span>
+                {cat.publishedCourseCount > 0 ? (
+                  <span className="ml-1.5 tabular-nums text-slate-400">
+                    {cat.publishedCourseCount}
+                  </span>
+                ) : null}
               </Link>
             ))}
 
             <Link
               href={buildCatalogHref({ priceType: "preview" })}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent-200 bg-accent-50 px-4 py-2 text-xs font-bold text-accent-700 transition hover:bg-accent-100"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-progress-200 bg-progress-50 px-3.5 py-2 text-xs font-medium text-progress-700 transition-colors hover:bg-progress-100"
             >
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Ada Preview Gratis</span>
+              <PlayCircle className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>Ada preview gratis</span>
             </Link>
           </div>
         </section>
@@ -207,11 +231,11 @@ export default async function HomePage() {
         <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
-                Katalog Pilihan
-              </span>
-              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                Kelas Unggulan Siap Dipelajari
+              <p className="text-xs font-medium text-brand-700">
+                Katalog pilihan
+              </p>
+              <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
+                Kelas unggulan siap dipelajari
               </h2>
               <p className="mt-1 text-sm text-slate-600">
                 Pilih jenjang dari SD hingga Kuliah, coba materi gratis, dan
@@ -220,26 +244,27 @@ export default async function HomePage() {
             </div>
             <Link
               href="/kelas"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition hover:text-brand-700"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 transition-colors hover:text-brand-800"
             >
-              <span>Lihat Semua Kelas</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span>Lihat semua kelas</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </div>
 
           {featuredCourses.length > 0 ? (
-            <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {featuredCourses.map((course) => (
                 <CourseCard key={course.id} course={course} />
               ))}
             </div>
           ) : (
-            <div className="mt-7 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+            <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
               <GraduationCap
-                className="mx-auto h-10 w-10 text-brand-500"
+                className="mx-auto h-9 w-9 text-slate-400"
+                strokeWidth={1.5}
                 aria-hidden="true"
               />
-              <h3 className="mt-3 text-base font-bold text-slate-900">
+              <h3 className="mt-3 text-base font-semibold text-slate-900">
                 Kelas sedang disiapkan
               </h3>
               <p className="mt-1 text-sm text-slate-600">
@@ -250,24 +275,24 @@ export default async function HomePage() {
         </section>
 
         {/* Featured Teachers Strip */}
-        <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
-          <div className="rounded-3xl border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-accent-50/40 p-6 sm:p-8">
+        <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <div className="rounded-2xl border border-slate-900/10 bg-white p-6 sm:p-8">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-700">
-                  <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Tim Pengajar</span>
-                </span>
-                <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">
-                  Belajar Langsung Bersama Pengajar Berpengalaman
+                <p className="inline-flex items-center gap-1.5 text-xs font-medium text-progress-700">
+                  <Users className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Tim pengajar</span>
+                </p>
+                <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
+                  Belajar langsung bersama pengajar berpengalaman
                 </h2>
               </div>
               <Link
                 href="/pengajar-kami"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition hover:text-brand-700"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 transition-colors hover:text-brand-800"
               >
-                <span>Semua Pengajar</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span>Semua pengajar</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
 
@@ -277,7 +302,7 @@ export default async function HomePage() {
                   <Link
                     key={teacher.id}
                     href={`/pengajar/${teacher.id}`}
-                    className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
+                    className="group flex flex-col rounded-xl border border-slate-200 bg-slate-50/50 p-4 transition-colors hover:border-brand-300 hover:bg-white"
                   >
                     <div className="flex items-center gap-3">
                       <AvatarBadge
@@ -286,10 +311,10 @@ export default async function HomePage() {
                         size="md"
                       />
                       <div className="min-w-0">
-                        <h3 className="truncate text-sm font-bold text-slate-900 group-hover:text-brand-700">
+                        <h3 className="truncate text-sm font-semibold text-slate-900 transition-colors group-hover:text-brand-700">
                           {teacher.name}
                         </h3>
-                        <p className="truncate text-xs font-medium text-brand-600">
+                        <p className="truncate text-xs text-slate-500">
                           {teacher.teacherTitle || "Pengajar"}
                         </p>
                       </div>
@@ -300,9 +325,11 @@ export default async function HomePage() {
                         "Membimbing materi terstruktur sesuai jenjang belajar Anda."}
                     </p>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs font-semibold text-slate-500">
-                      <span>{teacher.publishedCourseCount} Kelas Terbit</span>
-                      <span className="text-brand-600 group-hover:translate-x-0.5 transition">
+                    <div className="mt-3 flex items-center justify-between border-t border-slate-200/70 pt-2.5 text-xs text-slate-500">
+                      <span className="tabular-nums">
+                        {teacher.publishedCourseCount} kelas terbit
+                      </span>
+                      <span className="font-medium text-brand-700">
                         Profil →
                       </span>
                     </div>

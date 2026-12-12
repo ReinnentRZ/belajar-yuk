@@ -29,7 +29,7 @@ export function GoogleAuthSection({
     <div className="mt-5">
       <div className="relative my-5 flex items-center">
         <div className="flex-grow border-t border-slate-200" />
-        <span className="mx-3 shrink-0 text-xs font-medium uppercase tracking-wide text-slate-400">
+        <span className="mx-3 shrink-0 text-xs font-medium text-slate-400">
           atau
         </span>
         <div className="flex-grow border-t border-slate-200" />
@@ -37,7 +37,7 @@ export function GoogleAuthSection({
 
       <a
         href="/api/auth/google"
-        className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+        className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
           <path

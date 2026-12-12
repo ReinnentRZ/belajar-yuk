@@ -128,7 +128,7 @@ export function TeacherCourseWorkspace({
               </span>
             </div>
 
-            <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-slate-900">
               {course.title}
             </h1>
             <p className="mt-1 text-sm text-slate-600">{course.summary}</p>
@@ -232,7 +232,7 @@ export function TeacherCourseWorkspace({
           <section className="rounded-2xl border border-red-200 bg-white p-6 shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-base font-extrabold text-red-700">
+                <h2 className="text-base font-semibold text-red-700">
                   Hapus Kelas Permanen
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
@@ -265,7 +265,7 @@ export function TeacherCourseWorkspace({
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-col gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-base font-extrabold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900">
                 Daftar Siswa Aktif (Hanya-Baca)
               </h2>
               <p className="text-xs text-slate-500">
@@ -285,7 +285,7 @@ export function TeacherCourseWorkspace({
           ) : (
             <div className="mt-4 overflow-x-auto">
               <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <thead className="bg-slate-50 text-xs font-bold text-slate-500">
                   <tr>
                     <th className="px-4 py-3">Nama Siswa</th>
                     <th className="px-4 py-3">Email</th>
@@ -345,7 +345,7 @@ export function TeacherCourseWorkspace({
                 <AlertTriangle className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-lg font-extrabold text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900">
                   Hapus Kelas &ldquo;{course.title}&rdquo;?
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">

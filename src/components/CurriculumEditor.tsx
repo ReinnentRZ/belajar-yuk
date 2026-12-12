@@ -630,7 +630,7 @@ export function CurriculumEditor({
         onSubmit={handleAddChapter}
         className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
       >
-        <h2 className="text-base font-extrabold text-slate-900">
+        <h2 className="text-base font-semibold text-slate-900">
           Tambah Bab Kurikulum
         </h2>
         <p className="mt-0.5 text-xs text-slate-500">
@@ -693,7 +693,7 @@ export function CurriculumEditor({
                 {/* Chapter Header */}
                 <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <span className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg bg-brand-100 px-2.5 text-xs font-extrabold text-brand-800">
+                    <span className="inline-flex h-8 shrink-0 items-center justify-center rounded-lg bg-brand-100 px-2.5 text-xs font-semibold text-brand-800">
                       Bab {chapterIdx + 1}
                     </span>
 
@@ -729,7 +729,7 @@ export function CurriculumEditor({
                       </div>
                     ) : (
                       <div className="min-w-0">
-                        <h3 className="truncate text-base font-extrabold text-slate-900">
+                        <h3 className="truncate text-base font-semibold text-slate-900">
                           {chapter.title}
                         </h3>
                         <p className="text-xs text-slate-500">
@@ -1000,10 +1000,10 @@ export function CurriculumEditor({
           <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-6 py-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-brand-600">
+                <p className="text-xs font-bold text-brand-600">
                   {lessonModal.chapterTitle}
                 </p>
-                <h3 className="text-lg font-extrabold text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900">
                   {lessonModal.mode === "create"
                     ? "Tambah Konten Pembelajaran"
                     : `Edit: ${lessonModal.lesson.title}`}
@@ -1373,7 +1373,7 @@ export function CurriculumEditor({
                                 aria-label={`Jawaban benar soal ${qIdx + 1} opsi ${letter}`}
                                 className="h-4 w-4 text-success-600 focus:ring-success-500"
                               />
-                              <span className="w-5 text-xs font-extrabold text-slate-700">
+                              <span className="w-5 text-xs font-semibold text-slate-700">
                                 {letter}.
                               </span>
                               <input
@@ -1483,7 +1483,7 @@ export function CurriculumEditor({
           aria-label="Konfirmasi hapus bab"
         >
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
-            <h3 className="text-lg font-extrabold text-slate-900">
+            <h3 className="text-lg font-semibold text-slate-900">
               Hapus Bab Ini?
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -1533,7 +1533,7 @@ export function CurriculumEditor({
           aria-label="Konfirmasi hapus materi"
         >
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
-            <h3 className="text-lg font-extrabold text-slate-900">
+            <h3 className="text-lg font-semibold text-slate-900">
               Hapus Konten Ini?
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">

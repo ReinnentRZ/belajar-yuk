@@ -315,7 +315,7 @@ export function AdminUsersClient({
             <Users className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Manajemen Pengguna</span>
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
             Kelola Akun Siswa &amp; Pengajar
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -372,7 +372,7 @@ export function AdminUsersClient({
           onSubmit={handleCreateTeacher}
           className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
         >
-          <h2 className="text-base font-extrabold text-slate-900">
+          <h2 className="text-base font-semibold text-slate-900">
             Buat Akun Pengajar Baru
           </h2>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -563,7 +563,7 @@ export function AdminUsersClient({
         ) : (
           <div className="mt-5 overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <thead className="bg-slate-50 text-xs font-bold text-slate-500">
                 <tr>
                   <th className="px-4 py-3">Pengguna</th>
                   <th className="px-4 py-3">Peran</th>
@@ -594,7 +594,7 @@ export function AdminUsersClient({
                                 {user.name}
                               </p>
                               {isSelf && (
-                                <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-extrabold text-brand-800">
+                                <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-semibold text-brand-800">
                                   Anda
                                 </span>
                               )}
@@ -723,7 +723,7 @@ export function AdminUsersClient({
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg font-extrabold text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900">
                   Reset Password Darurat
                 </h3>
                 <p className="mt-1 text-xs text-slate-600">

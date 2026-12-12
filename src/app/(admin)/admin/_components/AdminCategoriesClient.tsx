@@ -252,7 +252,7 @@ export function AdminCategoriesClient({
           <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Kategori Jenjang Belajar</span>
         </span>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
           Kelola Kategori Jenjang &amp; Topik
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -293,7 +293,7 @@ export function AdminCategoriesClient({
         onSubmit={handleCreateCategory}
         className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
       >
-        <h2 className="text-base font-extrabold text-slate-900">
+        <h2 className="text-base font-semibold text-slate-900">
           Tambah Kategori Baru
         </h2>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-12">
@@ -374,7 +374,7 @@ export function AdminCategoriesClient({
       {/* Categories Table */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-          <h2 className="text-base font-extrabold text-slate-900">
+          <h2 className="text-base font-semibold text-slate-900">
             Daftar Kategori ({categories.length})
           </h2>
         </div>
@@ -386,7 +386,7 @@ export function AdminCategoriesClient({
         ) : (
           <div className="mt-4 overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <thead className="bg-slate-50 text-xs font-bold text-slate-500">
                 <tr>
                   <th className="px-4 py-3">Urutan</th>
                   <th className="px-4 py-3">Nama Kategori</th>
@@ -547,7 +547,7 @@ export function AdminCategoriesClient({
                 <AlertTriangle className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-lg font-extrabold text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900">
                   Hapus Kategori &ldquo;{deleteTarget.name}&rdquo;?
                 </h3>
                 {deleteTarget.courseCount > 0 ? (

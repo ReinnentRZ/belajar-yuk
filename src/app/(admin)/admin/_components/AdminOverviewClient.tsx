@@ -262,7 +262,7 @@ export function AdminOverviewClient({ initialData }: AdminOverviewClientProps) {
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Pusat Kontrol Admin</span>
         </span>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
           Unlock Akses Kelas &amp; Ringkasan Platform
         </h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -275,14 +275,14 @@ export function AdminOverviewClient({ initialData }: AdminOverviewClientProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Menunggu Unlock
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
               <Clock className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="mt-2 text-3xl font-semibold text-slate-900">
             {pendingDisplay}
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -294,14 +294,14 @@ export function AdminOverviewClient({ initialData }: AdminOverviewClientProps) {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Siswa Aktif
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-success-50 text-success-600">
               <Users className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="mt-2 text-3xl font-semibold text-slate-900">
             {initialData.stats.activeStudentsCount}
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -311,14 +311,14 @@ export function AdminOverviewClient({ initialData }: AdminOverviewClientProps) {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Total Kelas
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="mt-2 text-3xl font-semibold text-slate-900">
             {initialData.stats.totalCoursesCount}
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -329,14 +329,14 @@ export function AdminOverviewClient({ initialData }: AdminOverviewClientProps) {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Total Pengajar
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
               <UserCheck className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="mt-2 text-3xl font-semibold text-slate-900">
             {initialData.stats.totalTeachersCount}
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -378,7 +378,7 @@ export function AdminOverviewClient({ initialData }: AdminOverviewClientProps) {
             <KeyRound className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="text-base font-extrabold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900">
               Unlock Manual Akses Kelas
             </h2>
             <p className="text-xs text-slate-600">
@@ -458,7 +458,7 @@ export function AdminOverviewClient({ initialData }: AdminOverviewClientProps) {
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col gap-4 border-b border-slate-100 pb-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900">
+            <h2 className="text-lg font-semibold text-slate-900">
               Antrean &amp; Daftar Akses Kelas
             </h2>
             <p className="text-xs text-slate-500">
@@ -536,7 +536,7 @@ export function AdminOverviewClient({ initialData }: AdminOverviewClientProps) {
         ) : (
           <div className="mt-5 overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <thead className="bg-slate-50 text-xs font-bold text-slate-500">
                 <tr>
                   <th className="px-4 py-3">Siswa</th>
                   <th className="px-4 py-3">Kelas &amp; Harga</th>

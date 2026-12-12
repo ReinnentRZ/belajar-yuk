@@ -287,7 +287,7 @@ export function ProfileForm({ initialProfile }: ProfileFormProps) {
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="truncate text-lg font-extrabold text-slate-900">
+                <h2 className="truncate text-lg font-semibold text-slate-900">
                   {displayName}
                 </h2>
                 <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-700 ring-1 ring-brand-200">
@@ -356,7 +356,7 @@ export function ProfileForm({ initialProfile }: ProfileFormProps) {
               <User className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="text-base font-extrabold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900">
                 Informasi Profil
               </h2>
               <p className="text-xs text-slate-500">
@@ -489,7 +489,7 @@ export function ProfileForm({ initialProfile }: ProfileFormProps) {
               <KeyRound className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="text-base font-extrabold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900">
                 {hasPassword ? "Ubah Password" : "Buat Password Lokal"}
               </h2>
               <p className="text-xs text-slate-500">

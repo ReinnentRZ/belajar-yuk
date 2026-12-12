@@ -221,7 +221,7 @@ export function AdminCoursesClient({
           <span className="inline-flex items-center rounded-full bg-brand-50 px-3 py-0.5 text-xs font-bold text-brand-700">
             Supervisi Semua Kelas
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
             Kelola Seluruh Kelas Pengajar
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -353,7 +353,7 @@ export function AdminCoursesClient({
         ) : (
           <div className="mt-5 overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <thead className="bg-slate-50 text-xs font-bold text-slate-500">
                 <tr>
                   <th className="px-4 py-3">Kelas &amp; Jenjang</th>
                   <th className="px-4 py-3">Pengajar</th>
@@ -423,7 +423,7 @@ export function AdminCoursesClient({
                       </td>
 
                       <td className="px-4 py-3.5 text-xs text-slate-600">
-                        <p className="font-extrabold text-slate-900">
+                        <p className="font-semibold text-slate-900">
                           {formatRupiah(course.price)}
                         </p>
                         <p className="mt-0.5">
@@ -542,7 +542,7 @@ export function AdminCoursesClient({
                 <AlertTriangle className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-lg font-extrabold text-slate-900">
+                <h3 className="text-lg font-semibold text-slate-900">
                   Hapus Kelas &ldquo;{confirmDelete.title}&rdquo;?
                 </h3>
                 <p className="mt-2 text-sm text-slate-600">

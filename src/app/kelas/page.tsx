@@ -67,9 +67,9 @@ export default async function KelasCatalogPage({
       />
 
       <main className="flex-1">
-        <section className="bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-500 text-white">
+        <section className="border-b border-slate-800 bg-slate-900 text-white">
           <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               Katalog Kelas {siteSettings.brandName}
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-brand-50 sm:text-base">
@@ -118,7 +118,7 @@ export default async function KelasCatalogPage({
         <section className="border-b border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl space-y-3 px-4 py-4 sm:px-6">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Jenjang:</span>
               </span>
@@ -158,7 +158,7 @@ export default async function KelasCatalogPage({
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold text-slate-500">
                   Akses:
                 </span>
                 {PRICE_OPTIONS.map((option) => {

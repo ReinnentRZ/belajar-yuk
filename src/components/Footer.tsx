@@ -27,7 +27,7 @@ export function Footer({
           <div className="md:col-span-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-white"
+              className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white">
                 <GraduationCap className="h-5 w-5 text-accent-300" aria-hidden="true" />
@@ -51,7 +51,7 @@ export function Footer({
           </div>
 
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+            <h2 className="text-sm font-bold text-white">
               Jelajahi
             </h2>
             <ul className="mt-3 space-y-2 text-sm">
@@ -85,7 +85,7 @@ export function Footer({
           </div>
 
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
+            <h2 className="text-sm font-bold text-white">
               Jenjang & Akun
             </h2>
             <ul className="mt-3 space-y-2 text-sm">

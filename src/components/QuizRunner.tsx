@@ -207,7 +207,7 @@ export function QuizRunner({
               <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-sm font-extrabold text-slate-900">
+              <p className="text-sm font-semibold text-slate-900">
                 Latihan Evaluasi • {questions.length} Soal
               </p>
               <p className="text-xs text-slate-500">
@@ -219,26 +219,26 @@ export function QuizRunner({
 
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-center">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-[10px] font-bold text-slate-500">
                 Skor Terbaik
               </p>
-              <p className="text-sm font-extrabold text-brand-700">
+              <p className="text-sm font-semibold text-brand-700">
                 {bestScore !== null ? `${bestScore}/100` : "—"}
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-center">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-[10px] font-bold text-slate-500">
                 Skor Terakhir
               </p>
-              <p className="text-sm font-extrabold text-slate-900">
+              <p className="text-sm font-semibold text-slate-900">
                 {latestScore !== null ? `${latestScore}/100` : "—"}
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-center">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <p className="text-[10px] font-bold text-slate-500">
                 Percobaan
               </p>
-              <p className="text-sm font-extrabold text-slate-700">
+              <p className="text-sm font-semibold text-slate-700">
                 {attemptCount}x
               </p>
             </div>
@@ -302,10 +302,10 @@ export function QuizRunner({
                 <Award className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                <p className="text-xs font-bold text-slate-600">
                   Hasil Kuis Terkini
                 </p>
-                <h3 className="mt-0.5 text-2xl font-extrabold text-slate-900">
+                <h3 className="mt-0.5 text-2xl font-semibold text-slate-900">
                   Skor: {submission.score}/100
                 </h3>
                 <p className="mt-0.5 text-sm text-slate-700">
@@ -364,7 +364,7 @@ export function QuizRunner({
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <legend className="flex items-start gap-3 text-sm font-bold text-slate-900 sm:text-base">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-xs font-extrabold text-white">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-xs font-semibold text-white">
                     {questionIdx + 1}
                   </span>
                   <span className="pt-0.5 leading-snug">
@@ -449,7 +449,7 @@ export function QuizRunner({
                           className="sr-only"
                         />
                         <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-extrabold ${
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${
                             isCorrectOption
                               ? "bg-success-600 text-white"
                               : isWrongUserSelection

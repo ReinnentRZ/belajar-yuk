@@ -55,7 +55,7 @@ export default async function TeacherProfilePage({
       />
 
       <main className="flex-1">
-        <section className="bg-gradient-to-br from-brand-700 via-brand-600 to-cyan-500 text-white">
+        <section className="border-b border-slate-800 bg-slate-900 text-white">
           <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
             <Link
               href="/pengajar-kami"
@@ -74,7 +74,7 @@ export default async function TeacherProfilePage({
 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                  <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                     {profile.name}
                   </h1>
                   <span className="inline-flex items-center gap-1 rounded-full bg-accent-400 px-3 py-1 text-xs font-bold text-slate-950">
@@ -98,7 +98,7 @@ export default async function TeacherProfilePage({
 
         <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-xl font-semibold tracking-tight text-slate-900">
               Kelas yang Diampu oleh {profile.name}
             </h2>
             <Link

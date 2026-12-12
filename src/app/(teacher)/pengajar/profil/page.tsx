@@ -43,7 +43,7 @@ export default async function TeacherProfileSettingsPage() {
           <span className="inline-flex items-center rounded-full bg-brand-50 px-3 py-0.5 text-xs font-bold text-brand-700">
             Profil Publik Pengajar
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
             Pengaturan Profil &amp; Akun
           </h1>
           <p className="mt-1 text-sm text-slate-600">

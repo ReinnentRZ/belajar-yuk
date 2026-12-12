@@ -46,7 +46,7 @@ export default async function ProfilePage() {
       <Navbar brandName={siteSettings.brandName} user={sessionUser} />
 
       <main className="flex-1">
-        <section className="bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 text-white">
+        <section className="border-b border-slate-800 bg-slate-900 text-white">
           <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
             <Link
               href={dashboardPath}
@@ -55,7 +55,7 @@ export default async function ProfilePage() {
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Kembali ke Dashboard</span>
             </Link>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               Pengaturan Profil &amp; Akun
             </h1>
             <p className="mt-1 text-sm text-brand-100">

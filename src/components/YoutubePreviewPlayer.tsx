@@ -425,7 +425,7 @@ export function YoutubePreviewPlayer({
               <Lock className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </div>
 
-            <h2 className="mt-2 text-sm font-extrabold text-white sm:mt-3 sm:text-lg">
+            <h2 className="mt-2 text-sm font-semibold text-white sm:mt-3 sm:text-lg">
               Preview 15 detik selesai
             </h2>
             <p className="mt-1 text-xs leading-snug text-slate-300 sm:text-sm sm:leading-relaxed">

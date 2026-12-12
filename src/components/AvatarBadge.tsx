@@ -41,7 +41,7 @@ export function AvatarBadge({ name, avatarUrl, size = "sm" }: AvatarBadgeProps) 
   return (
     <span
       aria-hidden="true"
-      className={`${sizeClass} inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 font-bold text-white shadow-sm`}
+      className={`${sizeClass} inline-flex shrink-0 items-center justify-center rounded-full bg-brand-600 font-semibold text-white`}
     >
       {getInitials(name)}
     </span>

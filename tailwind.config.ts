@@ -8,6 +8,14 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: [
+          '"Plus Jakarta Sans"',
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
+      },
       colors: {
         brand: {
           50: "#F0F9FF",
@@ -21,6 +29,37 @@ const config: Config = {
           800: "#075985",
           900: "#0C4A6E",
           DEFAULT: "#0284C7",
+        },
+        teal: {
+          50: "#F0FDFA",
+          100: "#CCFBF1",
+          200: "#99F6E4",
+          300: "#5EEAD4",
+          400: "#2DD4BF",
+          500: "#14B8A6",
+          600: "#0D9488",
+          700: "#0F766E",
+          800: "#115E59",
+          900: "#134E4A",
+          DEFAULT: "#0D9488",
+        },
+        progress: {
+          50: "#F0FDFA",
+          100: "#CCFBF1",
+          200: "#99F6E4",
+          500: "#14B8A6",
+          600: "#0D9488",
+          700: "#0F766E",
+          DEFAULT: "#0D9488",
+        },
+        cta: {
+          50: "#FFF7ED",
+          100: "#FFEDD5",
+          200: "#FED7AA",
+          500: "#F97316",
+          600: "#EA580C",
+          700: "#C2410C",
+          DEFAULT: "#EA580C",
         },
         accent: {
           50: "#FFFBEB",

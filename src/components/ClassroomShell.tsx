@@ -237,10 +237,10 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
         {/* Course Progress / Unlock Status Card */}
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Progres Kelas
             </span>
-            <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-extrabold text-brand-700">
+            <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
               {progressPercent}%
             </span>
           </div>
@@ -254,7 +254,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
             className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-brand-500 to-success-500 transition-all duration-300"
+              className="h-full rounded-full bg-progress-600 transition-[width] duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -289,7 +289,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
         {/* Chapters & Lessons List */}
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/90 px-4 py-3">
-            <h2 className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
               <Layers className="h-4 w-4 text-brand-600" aria-hidden="true" />
               <span>Daftar Bab &amp; Materi</span>
             </h2>
@@ -455,7 +455,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
             size="sm"
           />
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <p className="text-[10px] font-bold text-slate-400">
               Pengajar Pengampu
             </p>
             <p className="truncate text-sm font-bold text-slate-900">
@@ -491,7 +491,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Compact Classroom Header Bar */}
-      <header className="border-b border-brand-500/30 bg-gradient-to-r from-brand-800 via-brand-700 to-brand-600 text-white shadow-sm">
+      <header className="border-b border-slate-800 bg-slate-900 text-white">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <Link
@@ -504,7 +504,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
 
             <Link
               href="/"
-              className="hidden items-center gap-1.5 text-sm font-extrabold text-white/90 hover:text-white md:inline-flex"
+              className="hidden items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-white md:inline-flex"
             >
               <GraduationCap
                 className="h-4 w-4 text-accent-300"
@@ -517,7 +517,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="shrink-0 rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-200">
+                <span className="shrink-0 rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-bold text-accent-200">
                   {course.category.name}
                 </span>
                 {course.status === "DRAFT" && (
@@ -526,7 +526,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 truncate text-sm font-extrabold text-white sm:text-base">
+              <p className="mt-0.5 truncate text-sm font-semibold text-white sm:text-base">
                 {course.title}
               </p>
             </div>
@@ -538,11 +538,11 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
               <div className="hidden items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 sm:flex">
                 <div className="w-24 overflow-hidden rounded-full bg-white/20">
                   <div
-                    className="h-2 rounded-full bg-accent-400 transition-all duration-300"
+                    className="h-2 rounded-full bg-accent-400 transition-colors duration-300"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
-                <span className="text-xs font-extrabold text-white">
+                <span className="text-xs font-semibold text-white">
                   {progressPercent}%
                 </span>
               </div>
@@ -692,7 +692,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
                           )}
                         </div>
 
-                        <h1 className="mt-2 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                        <h1 className="mt-2 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
                           {activeLesson.title}
                         </h1>
                       </div>
@@ -745,14 +745,14 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
 
                   {/* VIDEO_TEASER Upsell Card */}
                   {activeLesson.accessMode === "VIDEO_TEASER" && (
-                    <section className="rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-accent-50 p-6 shadow-sm">
+                    <section className="rounded-2xl border border-slate-900/10 bg-white p-6">
                       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                         <div className="max-w-xl">
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700">
                             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Mode Cuplikan 15 Detik</span>
                           </span>
-                          <h2 className="mt-3 text-lg font-extrabold text-slate-900">
+                          <h2 className="mt-3 text-lg font-semibold text-slate-900">
                             Buka Akses Kelas untuk Materi Lengkap &amp; PDF
                           </h2>
                           <p className="mt-1 text-sm leading-relaxed text-slate-600">
@@ -783,7 +783,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
                       <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-600">
                         <Lock className="h-7 w-7" aria-hidden="true" />
                       </div>
-                      <h2 className="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">
+                      <h2 className="mt-4 text-lg font-semibold text-slate-900 sm:text-xl">
                         {activeLesson.type === "QUIZ"
                           ? "Kuis Evaluasi Terkunci"
                           : "Materi Ini Masih Terkunci"}
@@ -813,7 +813,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
                     activeLesson.type === "MATERIAL" &&
                     activeLesson.contentHtml && (
                       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
-                        <h2 className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3 text-base font-extrabold text-slate-900">
+                        <h2 className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3 text-base font-semibold text-slate-900">
                           <FileText
                             className="h-4 w-4 text-brand-600"
                             aria-hidden="true"
@@ -821,7 +821,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
                           <span>Ringkasan &amp; Bacaan Materi</span>
                         </h2>
                         <div
-                          className="space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base [&_a]:font-semibold [&_a]:text-brand-600 [&_a]:underline hover:[&_a]:text-brand-700 [&_em]:italic [&_h1]:mt-2 [&_h1]:text-xl [&_h1]:font-extrabold [&_h1]:text-slate-900 [&_h2]:mt-4 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-slate-900 [&_h3]:mt-3 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 [&_li]:leading-relaxed [&_p]:leading-relaxed [&_strong]:font-bold [&_strong]:text-slate-900 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5"
+                          className="space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base [&_a]:font-semibold [&_a]:text-brand-600 [&_a]:underline hover:[&_a]:text-brand-700 [&_em]:italic [&_h1]:mt-2 [&_h1]:text-xl [&_h1]:font-semibold [&_h1]:text-slate-900 [&_h2]:mt-4 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-slate-900 [&_h3]:mt-3 [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-slate-900 [&_li]:leading-relaxed [&_p]:leading-relaxed [&_strong]:font-bold [&_strong]:text-slate-900 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5"
                           dangerouslySetInnerHTML={{
                             __html: activeLesson.contentHtml,
                           }}
@@ -839,7 +839,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
                             <FileDown className="h-5 w-5" aria-hidden="true" />
                           </span>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
+                            <p className="text-xs font-bold text-brand-700">
                               Modul PDF Pembelajaran
                             </p>
                             <p className="mt-0.5 truncate text-sm font-bold text-slate-900">
@@ -926,7 +926,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        <p className="text-[11px] font-bold text-slate-400">
                           Materi Sebelumnya
                         </p>
                         <p className="truncate text-sm font-bold text-slate-900">
@@ -945,7 +945,7 @@ export function ClassroomShell({ brandName, data }: ClassroomShellProps) {
                       className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-right shadow-sm transition hover:border-brand-300 hover:bg-brand-50/40"
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-brand-600">
+                        <p className="text-[11px] font-bold text-brand-600">
                           Materi Berikutnya
                         </p>
                         <p className="truncate text-sm font-bold text-slate-900">

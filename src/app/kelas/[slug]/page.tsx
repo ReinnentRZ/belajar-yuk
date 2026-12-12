@@ -142,7 +142,7 @@ export default async function CourseDetailPage({
 
       <main className="flex-1">
         {/* Course Banner */}
-        <section className="bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 text-white">
+        <section className="border-b border-slate-800 bg-slate-900 text-white">
           <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12">
             <nav
               aria-label="Breadcrumb"
@@ -185,7 +185,7 @@ export default async function CourseDetailPage({
               )}
             </div>
 
-            <h1 className="mt-4 max-w-3xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+            <h1 className="mt-4 max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
               {course.title}
             </h1>
 
@@ -232,8 +232,8 @@ export default async function CourseDetailPage({
                     <div
                       className={`flex h-full w-full flex-col justify-between p-5 text-white ${
                         isFree
-                          ? "bg-gradient-to-br from-success-600 via-teal-600 to-brand-600"
-                          : "bg-gradient-to-br from-brand-700 via-brand-600 to-cyan-500"
+                          ? "bg-progress-700"
+                          : "bg-slate-900"
                       }`}
                     >
                       <span className="self-start rounded-lg bg-white/20 px-2.5 py-1 text-xs font-bold">
@@ -243,7 +243,7 @@ export default async function CourseDetailPage({
                         <p className="text-xs font-semibold text-white/80">
                           {course.chapterCount} Bab • {course.lessonCount} Materi
                         </p>
-                        <p className="mt-0.5 line-clamp-1 text-base font-extrabold">
+                        <p className="mt-0.5 line-clamp-1 text-base font-semibold">
                           {course.title}
                         </p>
                       </div>
@@ -253,11 +253,11 @@ export default async function CourseDetailPage({
 
                 <div className="space-y-5 p-5">
                   <div className="flex items-baseline justify-between border-b border-slate-100 pb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <span className="text-xs font-semibold text-slate-500">
                       Biaya Kelas
                     </span>
                     <span
-                      className={`text-2xl font-extrabold ${
+                      className={`text-2xl font-semibold ${
                         isFree ? "text-success-600" : "text-brand-600"
                       }`}
                     >
@@ -305,7 +305,7 @@ export default async function CourseDetailPage({
                   </ul>
 
                   <div className="border-t border-slate-100 pt-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <p className="text-[11px] font-bold text-slate-400">
                       Pengajar Pengampu
                     </p>
                     <Link
@@ -337,7 +337,7 @@ export default async function CourseDetailPage({
             {/* Left Column: Description + Chapter Syllabus */}
             <div className="space-y-8 lg:order-1 lg:col-span-8">
               <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 className="text-lg font-extrabold text-slate-900">
+                <h2 className="text-lg font-semibold text-slate-900">
                   Tentang Kelas Ini
                 </h2>
                 <div className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -348,7 +348,7 @@ export default async function CourseDetailPage({
               <section className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
+                    <h2 className="text-lg font-semibold text-slate-900 sm:text-xl">
                       Silabus &amp; Daftar Materi
                     </h2>
                     <p className="text-xs text-slate-600 sm:text-sm">

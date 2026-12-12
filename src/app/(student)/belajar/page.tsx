@@ -57,7 +57,7 @@ export default async function StudentDashboardPage() {
 
       <main className="flex-1">
         {/* Student Header Banner */}
-        <section className="bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 text-white">
+        <section className="border-b border-slate-800 bg-slate-900 text-white">
           <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
               <div className="flex items-center gap-4">
@@ -70,7 +70,7 @@ export default async function StudentDashboardPage() {
                   <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-0.5 text-xs font-bold text-accent-200 ring-1 ring-white/25">
                     Dashboard Siswa
                   </span>
-                  <h1 className="mt-2 truncate text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                  <h1 className="mt-2 truncate text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                     Halo, {user.name}!
                   </h1>
                   <p className="mt-1 truncate text-sm text-brand-100">
@@ -104,14 +104,14 @@ export default async function StudentDashboardPage() {
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-semibold text-slate-500">
                   Kelas Aktif
                 </span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-success-50 text-success-600">
                   <Unlock className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              <p className="mt-2 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 {dashboard.stats.activeCount}
               </p>
               <p className="mt-0.5 text-xs text-slate-500">
@@ -121,14 +121,14 @@ export default async function StudentDashboardPage() {
 
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-semibold text-slate-500">
                   Menunggu Unlock
                 </span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
                   <Clock className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              <p className="mt-2 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 {dashboard.stats.pendingCount}
               </p>
               <p className="mt-0.5 text-xs text-slate-500">
@@ -138,14 +138,14 @@ export default async function StudentDashboardPage() {
 
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-semibold text-slate-500">
                   Materi Selesai
                 </span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              <p className="mt-2 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 {dashboard.stats.totalCompletedLessons}
               </p>
               <p className="mt-0.5 text-xs text-slate-500">
@@ -155,14 +155,14 @@ export default async function StudentDashboardPage() {
 
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-semibold text-slate-500">
                   Rata-rata Progres
                 </span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                   <TrendingUp className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              <p className="mt-2 text-2xl font-semibold text-slate-900 sm:text-3xl">
                 {dashboard.stats.averageProgressPercent}%
               </p>
               <p className="mt-0.5 text-xs text-slate-500">
@@ -175,7 +175,7 @@ export default async function StudentDashboardPage() {
           <section className="mt-10 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
+                <h2 className="flex items-center gap-2 text-xl font-semibold text-slate-900">
                   <Unlock
                     className="h-5 w-5 text-success-600"
                     aria-hidden="true"
@@ -214,8 +214,8 @@ export default async function StudentDashboardPage() {
                           <div
                             className={`flex h-full w-full flex-col justify-between p-4 text-white ${
                               isFree
-                                ? "bg-gradient-to-br from-success-600 via-teal-600 to-brand-600"
-                                : "bg-gradient-to-br from-brand-700 via-brand-600 to-cyan-500"
+                                ? "bg-progress-700"
+                                : "bg-slate-900"
                             }`}
                           >
                             <div className="flex justify-end">
@@ -276,7 +276,7 @@ export default async function StudentDashboardPage() {
                               Progres ({course.completedLessons}/
                               {course.totalLessons} materi)
                             </span>
-                            <span className="font-extrabold text-brand-700">
+                            <span className="font-semibold text-brand-700">
                               {course.progressPercent}%
                             </span>
                           </div>
@@ -289,7 +289,7 @@ export default async function StudentDashboardPage() {
                             className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
                           >
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-brand-500 to-success-500 transition-all"
+                              className="h-full rounded-full bg-progress-600 transition-[width] duration-300"
                               style={{ width: `${course.progressPercent}%` }}
                             />
                           </div>
@@ -357,7 +357,7 @@ export default async function StudentDashboardPage() {
             <section className="mt-12 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
+                  <h2 className="flex items-center gap-2 text-xl font-semibold text-slate-900">
                     <Clock
                       className="h-5 w-5 text-accent-600"
                       aria-hidden="true"

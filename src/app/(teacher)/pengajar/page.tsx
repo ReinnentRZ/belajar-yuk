@@ -32,7 +32,7 @@ export default async function TeacherDashboardPage() {
           <span className="inline-flex items-center rounded-full bg-brand-50 px-3 py-0.5 text-xs font-bold text-brand-700">
             Dashboard Pengajar
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
             Selamat Datang, {user.name}
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -54,14 +54,14 @@ export default async function TeacherDashboardPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Kelas Saya
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="mt-2 text-3xl font-semibold text-slate-900">
             {dashboard.stats.totalCourses}
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -72,14 +72,14 @@ export default async function TeacherDashboardPage() {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Siswa Aktif
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-success-50 text-success-600">
               <Users className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="mt-2 text-3xl font-semibold text-slate-900">
             {dashboard.stats.uniqueActiveStudents}
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -90,14 +90,14 @@ export default async function TeacherDashboardPage() {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-bold text-slate-500">
               Bab &amp; Materi
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
               <Layers className="h-4 w-4" aria-hidden="true" />
             </span>
           </div>
-          <p className="mt-2 text-3xl font-extrabold text-slate-900">
+          <p className="mt-2 text-3xl font-semibold text-slate-900">
             {dashboard.stats.totalLessons}
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
@@ -109,7 +109,7 @@ export default async function TeacherDashboardPage() {
       {/* Course List */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-slate-900">
+          <h2 className="text-lg font-semibold text-slate-900">
             Daftar Kelas yang Anda Ampu
           </h2>
           <span className="text-xs font-semibold text-slate-500">
@@ -145,7 +145,7 @@ export default async function TeacherDashboardPage() {
                 key={course.id}
                 className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-brand-300 hover:shadow-md"
               >
-                <div className="relative aspect-video w-full bg-gradient-to-br from-brand-700 via-brand-600 to-cyan-500">
+                <div className="relative aspect-video w-full bg-slate-900">
                   {course.thumbnailUrl ? (
                     <img
                       src={course.thumbnailUrl}
@@ -178,10 +178,10 @@ export default async function TeacherDashboardPage() {
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="line-clamp-2 text-base font-extrabold text-slate-900">
+                    <h3 className="line-clamp-2 text-base font-semibold text-slate-900">
                       {course.title}
                     </h3>
-                    <span className="shrink-0 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-extrabold text-slate-800">
+                    <span className="shrink-0 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-800">
                       {formatRupiah(course.price)}
                     </span>
                   </div>

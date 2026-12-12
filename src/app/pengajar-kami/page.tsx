@@ -31,13 +31,13 @@ export default async function PengajarKamiPage() {
       />
 
       <main className="flex-1">
-        <section className="bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-500 text-white">
+        <section className="border-b border-slate-800 bg-slate-900 text-white">
           <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-accent-200">
               <Users className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Direktori Pengajar</span>
             </span>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
               Pengajar Kami
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-brand-50 sm:text-base">

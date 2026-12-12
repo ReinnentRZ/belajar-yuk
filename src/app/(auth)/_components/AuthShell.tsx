@@ -16,23 +16,23 @@ export function AuthShell({
   children,
 }: AuthShellProps) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-brand-50 via-slate-50 to-white px-4 py-10 text-slate-900">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10 text-slate-900">
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900 transition hover:opacity-90"
+            className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight text-slate-900 transition-colors hover:text-brand-700"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm">
-              <GraduationCap className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+              <GraduationCap className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <span>{brandName}</span>
           </Link>
         </div>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <section className="rounded-2xl border border-slate-900/10 bg-white p-6 shadow-sm sm:p-8">
           <header className="mb-6">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
               {title}
             </h1>
             <p className="mt-1.5 text-sm text-slate-600">{subtitle}</p>

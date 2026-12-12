@@ -26,7 +26,7 @@ export default async function NewTeacherCoursePage() {
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Kembali ke Daftar Kelas</span>
         </Link>
-        <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900">
+        <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-slate-900">
           Buat Kelas Baru
         </h1>
         <p className="mt-1 text-sm text-slate-600">
