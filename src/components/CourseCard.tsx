@@ -31,22 +31,22 @@ export function CourseCard({ course }: CourseCardProps) {
                   : "bg-brand-50 text-slate-900"
               }`}
             >
-              <div className="flex items-center justify-end">
+              <div className="mt-auto flex items-end justify-between gap-2 pt-8">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-slate-600">
+                    {course.hasQuiz ? "Video, modul, dan kuis" : "Video dan modul materi"}
+                  </p>
+                  <p className="mt-0.5 line-clamp-1 text-sm font-semibold text-slate-900">
+                    Jenjang {course.category.name}
+                  </p>
+                </div>
                 <PlayCircle
-                  className={`h-6 w-6 ${
+                  className={`h-6 w-6 shrink-0 ${
                     isFree ? "text-progress-600" : "text-brand-600"
                   }`}
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-              </div>
-              <div>
-                <p className="text-xs font-medium text-slate-600">
-                  {course.hasQuiz ? "Video, modul, dan kuis" : "Video dan modul materi"}
-                </p>
-                <p className="mt-0.5 line-clamp-1 text-sm font-semibold text-slate-900">
-                  Jenjang {course.category.name}
-                </p>
               </div>
             </div>
           )}
