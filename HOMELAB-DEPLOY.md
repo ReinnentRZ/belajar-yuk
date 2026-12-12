@@ -11,7 +11,8 @@ Website E-Learning ini dirancang untuk berjalan penuh di server homelab mengguna
 2. Edit `.env` dan sesuaikan minimal variabel berikut:
    - `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` (dan pastikan kredensial pada `DATABASE_URL` sesuai, dengan host `@db:5432` di dalam Docker Compose)
    - `AUTH_SECRET`: **WAJIB** diganti dengan string acak 32+ karakter (misalnya `openssl rand -hex 32`) **sebelum** menjalankan `docker compose up -d --build`. Runtime produksi (`NODE_ENV=production`) menolak nilai placeholder `ganti-dengan-secret-acak-minimal-32-karakter` atau nilai kosong dan akan gagal start jika belum diganti.
-   - `APP_URL`: gunakan `http://<IP-HOMELAB>:3000` untuk akses LAN, atau `https://domain-anda.com` saat Cloudflare Tunnel aktif
+   - `APP_PORT`: port host Docker Compose (bawaan `3005`, sehingga aplikasi diakses lewat port `3005` tanpa bentrok dengan layanan di port `3000`)
+   - `APP_URL`: gunakan `http://<IP-HOMELAB>:3005` untuk akses LAN, atau `https://domain-anda.com` saat Cloudflare Tunnel aktif
    - `SEED_ADMIN_EMAIL` & `SEED_ADMIN_PASSWORD`: akun Admin awal yang dibuat otomatis saat container pertama kali berjalan
 
 ### Ringkasan Variabel Environment
@@ -44,7 +45,7 @@ Saat container `web` menyala, `docker-entrypoint.sh` otomatis:
 1. Menunggu PostgreSQL (`db`) sehat lewat healthcheck `pg_isready`.
 2. Menjalankan `prisma db push --skip-generate` untuk sinkronisasi skema tabel.
 3. Menjalankan `node prisma/seed.mjs` secara idempoten (membuat pengaturan situs, jenjang `SD`, `SMP`, `SMA`, `Kuliah`, akun Admin/Pengajar/Siswa contoh, dan kelas demo).
-4. Menjalankan server Next.js (`node server.js`) pada port `3000`.
+4. Menjalankan server Next.js (`node server.js`) pada port internal `3000` (dipetakan ke port host `APP_PORT`, bawaan `3005`).
 
 Cek status container dan log:
 
@@ -61,7 +62,7 @@ Dua volume Docker dikelola otomatis:
 
 ## 4. Menghubungkan Cloudflare Tunnel (Nanti Saat Siap)
 
-1. Arahkan Cloudflare Tunnel ke `http://localhost:3000` (atau `http://web:3000` jika `cloudflared` berada di network Docker yang sama).
+1. Arahkan Cloudflare Tunnel ke `http://localhost:3005` (atau `http://web:3000` jika `cloudflared` berada di network Docker yang sama).
 2. Ubah `APP_URL` di `.env` menjadi `https://domain-anda.com`.
 3. Jika mengaktifkan Login Google, tambahkan redirect URI `https://domain-anda.com/api/auth/google/callback` di Google Cloud Console lalu isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET` di `.env`.
 4. Terapkan perubahan environment:
